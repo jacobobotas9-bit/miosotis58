@@ -252,7 +252,9 @@ button.punto { cursor: pointer; padding: 0; }
   animation: fundido .3s ease both; touch-action: pan-y; }
 .visor figure { margin: 0; display: grid; justify-items: center; gap: 12px; grid-column: 2; grid-row: 1; min-width: 0; }   /* siempre en el centro: en móvil las flechas se ocultan y la figura caía en la columna de 0 px (imagen enana) */
 .visor .anterior { grid-column: 1; grid-row: 1; } .visor .siguiente { grid-column: 3; grid-row: 1; }
-.visor img { max-height: 84vh; max-height: 84svh; width: auto; object-fit: contain; border-radius: var(--radio-peque); user-select: none; -webkit-user-drag: none; }
+.visor figure { width: 100%; }
+/* tamaño explícito con la proporción de cada imagen (--prop, de app.js): con width:auto algunos móviles la dejaban enana */
+.visor img { width: min(100%, calc(84vh * var(--prop, 1.3333))); width: min(100%, calc(84svh * var(--prop, 1.3333))); height: auto; object-fit: contain; border-radius: var(--radio-peque); user-select: none; -webkit-user-drag: none; }
 .visor figcaption { font-size: var(--pequeno); opacity: .8; }
 .visor .anterior, .visor .siguiente { font-size: 44px; height: 100%; }
 

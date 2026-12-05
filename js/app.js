@@ -1,6 +1,6 @@
 // Web de edificio: lee datos.json + generado/*.json y monta la página. Nada propio de una obra en este archivo.
-import { iniciarSecuencia } from "./secuencia.js";
-import { crearVisor360 } from "./panorama.js";
+import { iniciarSecuencia } from "./secuencia.js?v=202612051912";
+import { crearVisor360 } from "./panorama.js?v=202612051912";
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...hijos) => {
@@ -192,6 +192,7 @@ let galeria = [], pos = 0;
 const verImagen = () => {
   const im = galeria[pos];
   $("img", visor).src = im.grande; $("img", visor).alt = im.pie;
+  $("img", visor).style.setProperty("--prop", im.ancho && im.alto ? im.ancho / im.alto : 4 / 3);   // ancho de la imagen (css/base.css)
   $("figcaption", visor).textContent = im.pie + (im.provisional ? " · imagen provisional" : "");
 };
 const abrirVisor = (lista, i) => { galeria = lista; pos = i; verImagen(); visor.hidden = false; };
