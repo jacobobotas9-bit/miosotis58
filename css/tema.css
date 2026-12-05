@@ -1,0 +1,54 @@
+/* TEMA · oscuro, cálido y sobrio (Jacobo, 2026-12-05: «un tono más oscuro… más premium… ni un recuadro cuadrado, todo con
+   esquinas curvadas, sensación cálida y premium, una tipografía más seria, al igual que los colores y los números»).
+   Solo variables: la estructura está en base.css. Pendiente de cruzar con la web de Q14 de Jacobo (REFERENCIA.md). */
+:root {
+  color-scheme: dark;
+  --fondo: #161311;            /* carbón cálido */
+  --superficie: #1f1b18;       /* tarjetas, tablas, desplegables */
+  --superficie-2: #29241f;     /* filas resaltadas, botones */
+  --tinta: #ece5da;            /* blanco roto */
+  --tenue: #a69c8f;            /* etiquetas y notas */
+  --linea: rgba(236, 229, 218, .10);
+  --acento: #b8946a;           /* bronce apagado, un solo acento */
+  --letra: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  /* titulares con remate fino (referencia que le gusta a Jacobo, 2026-12-05: tyshahello.win, «no la copies»); el texto y
+     las cifras siguen sin remate. Sin fuente web aún: Sitka (Windows), Iowan / Palatino (Mac), Georgia de reserva */
+  --letra-titulo: "Cormorant Garamond", "Sitka Display", "Sitka Heading", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --peso-titulo: 400;
+  --tracking-titulo: -0.015em;
+  --tracking-etiqueta: .14em;
+  --cuerpo: 16px;
+  --pequeno: 13px;
+  --etiqueta: 11.5px;
+  --subtitulo: clamp(16px, 1.3vw, 19px);
+  --cifra: clamp(22px, 2.2vw, 30px);
+  --titulo-intro: clamp(48px, 9vw, 132px);
+  --titulo-portada: clamp(40px, 6.2vw, 100px);
+  --titulo-relato: clamp(34px, 4.9vw, 70px);
+  --cifra-relato: clamp(42px, 5.6vw, 78px);
+  --aire-relato: clamp(96px, 15vw, 210px);
+  --titulo-seccion: clamp(34px, 4.6vw, 60px);
+  --titulo-bloque: 13px;
+  --margen: clamp(18px, 4vw, 48px);
+  --hueco: clamp(14px, 2vw, 28px);
+  --aire: clamp(72px, 11vw, 150px);
+  --aire-ficha: clamp(36px, 5vw, 64px);
+  --radio: 22px;               /* nada en ángulo recto */
+  --radio-peque: 14px;
+  --alto-despiece: 520vh;
+  --cabecera-tinta: #ece5da;
+  --cabecera-mezcla: normal;
+  --cabecera-fondo: linear-gradient(to bottom, rgba(22, 19, 17, .82), rgba(22, 19, 17, 0));
+  --cabecera-solida: linear-gradient(to bottom, rgba(22, 19, 17, .96) 62%, rgba(22, 19, 17, 0));   /* al bajar a los textos */
+  --leyenda-fondo: rgba(22, 19, 17, .72);
+  --leyenda-tinta: #ece5da;
+  --boton-fondo: rgba(22, 19, 17, .78);
+  --boton-tinta: #ece5da;
+  --rotulo-fondo: rgba(22, 19, 17, .9);
+  --rotulo-tinta: #ece5da;
+  --velo: rgba(22, 19, 17, .82);   /* lo que queda fuera de la vivienda en el plano 3D: oscuro, no blanco */
+  --plano3d-filtro: brightness(.9) contrast(1.05) saturate(.95);
+  --punto: #ece5da;
+  --punto-halo: rgba(22, 19, 17, .55);
+  --sombra: 0 18px 50px rgba(0, 0, 0, .35);
+}

@@ -1,0 +1,279 @@
+{
+ "_nota": "Generado por optimizar_imagenes.py: no editar a mano.",
+ "imagenes": {
+  "B": [
+   {
+    "id": "salon",
+    "pie": "Salón",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/B/salon.webp",
+    "peque": "img/B/salon_m.webp"
+   },
+   {
+    "id": "balconeras",
+    "pie": "Salón hacia las balconeras",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/B/balconeras.webp",
+    "peque": "img/B/balconeras_m.webp"
+   },
+   {
+    "id": "cocina",
+    "pie": "Cocina",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/B/cocina.webp",
+    "peque": "img/B/cocina_m.webp"
+   },
+   {
+    "id": "dormitorio",
+    "pie": "Dormitorio principal",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/B/dormitorio.webp",
+    "peque": "img/B/dormitorio_m.webp"
+   },
+   {
+    "id": "bano",
+    "pie": "Baño",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/B/bano.webp",
+    "peque": "img/B/bano_m.webp"
+   }
+  ],
+  "C": [
+   {
+    "id": "salon",
+    "pie": "Salón",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/C/salon.webp",
+    "peque": "img/C/salon_m.webp"
+   },
+   {
+    "id": "cocina",
+    "pie": "Cocina con isla",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/C/cocina.webp",
+    "peque": "img/C/cocina_m.webp"
+   },
+   {
+    "id": "dormitorio",
+    "pie": "Dormitorio",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/C/dormitorio.webp",
+    "peque": "img/C/dormitorio_m.webp"
+   },
+   {
+    "id": "bano",
+    "pie": "Baño",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/C/bano.webp",
+    "peque": "img/C/bano_m.webp"
+   }
+  ],
+  "ATB": [
+   {
+    "id": "salon",
+    "pie": "Salón",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/ATB/salon.webp",
+    "peque": "img/ATB/salon_m.webp"
+   },
+   {
+    "id": "terraza",
+    "pie": "Terraza",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/ATB/terraza.webp",
+    "peque": "img/ATB/terraza_m.webp"
+   },
+   {
+    "id": "cocina",
+    "pie": "Cocina",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/ATB/cocina.webp",
+    "peque": "img/ATB/cocina_m.webp"
+   },
+   {
+    "id": "dormitorio",
+    "pie": "Dormitorio",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/ATB/dormitorio.webp",
+    "peque": "img/ATB/dormitorio_m.webp"
+   },
+   {
+    "id": "bano",
+    "pie": "Baño",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/ATB/bano.webp",
+    "peque": "img/ATB/bano_m.webp"
+   }
+  ],
+  "AZ": [
+   {
+    "id": "aerea",
+    "pie": "La azotea desde el aire",
+    "ancho": 3000,
+    "alto": 1687,
+    "provisional": false,
+    "grande": "img/AZ/aerea.webp",
+    "peque": "img/AZ/aerea_m.webp"
+   },
+   {
+    "id": "general",
+    "pie": "La azotea",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/AZ/general.webp",
+    "peque": "img/AZ/general_m.webp"
+   },
+   {
+    "id": "swimspa",
+    "pie": "Swim-spa",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/AZ/swimspa.webp",
+    "peque": "img/AZ/swimspa_m.webp"
+   },
+   {
+    "id": "pergola",
+    "pie": "Pérgola",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/AZ/pergola.webp",
+    "peque": "img/AZ/pergola_m.webp"
+   },
+   {
+    "id": "tumbonas",
+    "pie": "Tumbonas",
+    "ancho": 3000,
+    "alto": 2250,
+    "provisional": false,
+    "grande": "img/AZ/tumbonas.webp",
+    "peque": "img/AZ/tumbonas_m.webp"
+   }
+  ]
+ },
+ "panoramas": {
+  "B": [
+   {
+    "id": "salon",
+    "pie": "Salón",
+    "src": "img/360/B/salon.jpg"
+   },
+   {
+    "id": "dormitorio",
+    "pie": "Dormitorio",
+    "src": "img/360/B/dormitorio.jpg"
+   },
+   {
+    "id": "bano",
+    "pie": "Baño",
+    "src": "img/360/B/bano.jpg",
+    "mirar": -22,
+    "bajar": 18
+   }
+  ],
+  "C": [
+   {
+    "id": "salon",
+    "pie": "Salón",
+    "src": "img/360/C/salon.jpg"
+   },
+   {
+    "id": "dormitorio",
+    "pie": "Dormitorio",
+    "src": "img/360/C/dormitorio.jpg"
+   },
+   {
+    "id": "bano",
+    "pie": "Baño",
+    "src": "img/360/C/bano.jpg",
+    "mirar": -95,
+    "bajar": 22
+   }
+  ],
+  "ATB": [
+   {
+    "id": "salon",
+    "pie": "Salón",
+    "src": "img/360/ATB/salon.jpg"
+   },
+   {
+    "id": "dormitorio",
+    "pie": "Dormitorio",
+    "src": "img/360/ATB/dormitorio.jpg"
+   },
+   {
+    "id": "bano",
+    "pie": "Baño",
+    "src": "img/360/ATB/bano.jpg",
+    "mirar": 13,
+    "bajar": 18
+   },
+   {
+    "id": "terraza",
+    "pie": "Terraza",
+    "src": "img/360/ATB/terraza.jpg"
+   }
+  ],
+  "AZ": [
+   {
+    "id": "centro",
+    "pie": "Centro de la azotea",
+    "src": "img/360/AZ/centro.jpg"
+   },
+   {
+    "id": "pergola",
+    "pie": "Bajo la pérgola",
+    "src": "img/360/AZ/pergola.jpg",
+    "mirar": 28,
+    "bajar": 14
+   }
+  ]
+ },
+ "videos": {
+  "B": {
+   "src": "img/video/B.mp4",
+   "pie": "Vídeo recorrido",
+   "poster": "img/video/B.webp"
+  },
+  "C": {
+   "src": "img/video/C.mp4",
+   "pie": "Vídeo recorrido",
+   "poster": "img/video/C.webp"
+  },
+  "ATB": {
+   "src": "img/video/ATB.mp4",
+   "pie": "Vídeo recorrido",
+   "poster": "img/video/ATB.webp"
+  }
+ }
+}

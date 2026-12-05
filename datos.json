@@ -1,0 +1,682 @@
+{
+ "edificio": {
+  "nombre": "Miosotis 58",
+  "direccion": "C/ Miosotis 58, Madrid",
+  "descripcion": "Edificio de obra nueva entre medianeras: planta baja, tres plantas, ático y azotea comunitaria. Doce viviendas con la fachada principal al sur, a la calle Miosotis.",
+  "datos": [
+   {
+    "etiqueta": "Viviendas",
+    "valor": "12"
+   },
+   {
+    "etiqueta": "Plantas",
+    "valor": "PB + 3 + ático + azotea"
+   },
+   {
+    "etiqueta": "Orientación",
+    "valor": "Sur, a C/ Miosotis"
+   },
+   {
+    "etiqueta": "Falso techo",
+    "valor": "2,50 m"
+   },
+   {
+    "etiqueta": "Azotea",
+    "valor": "Swim-spa, pérgola y terrazas comunes"
+   }
+  ],
+  "ref_catastral": "0598914VK4709H",
+  "parcela_m2": 206.68
+ },
+ "fuentes": {
+  "geometria": "../blend/edificio_geom.json",
+  "camaras": "../interiores.py"
+ },
+ "reparto": {
+  "comunes": "PORTAL|INSTALAC|ESCALERA|DISTRIBUIDOR VIVIENDAS|TRAST|RESIDUOS|CONSERJ|VESTIBULO|ACCESO|SALIDA|AZOTEA|SWIM|VASO",
+  "no_computa": "^JARDINERA",
+  "viviendas": [
+   {
+    "id": "BA",
+    "nombre": "Bajo A",
+    "planta": "PB",
+    "x": [
+     0,
+     12.45
+    ],
+    "tipo": "BA"
+   },
+   {
+    "id": "1A",
+    "nombre": "1º A",
+    "planta": "P1",
+    "x": [
+     0,
+     7.9
+    ],
+    "tipo": "A"
+   },
+   {
+    "id": "1B",
+    "nombre": "1º B",
+    "planta": "P1",
+    "x": [
+     7.9,
+     21.7
+    ],
+    "tipo": "B"
+   },
+   {
+    "id": "1C",
+    "nombre": "1º C",
+    "planta": "P1",
+    "x": [
+     21.7,
+     29
+    ],
+    "tipo": "C"
+   },
+   {
+    "id": "2A",
+    "nombre": "2º A",
+    "planta": "P2",
+    "x": [
+     0,
+     7.9
+    ],
+    "tipo": "A"
+   },
+   {
+    "id": "2B",
+    "nombre": "2º B",
+    "planta": "P2",
+    "x": [
+     7.9,
+     21.7
+    ],
+    "tipo": "B"
+   },
+   {
+    "id": "2C",
+    "nombre": "2º C",
+    "planta": "P2",
+    "x": [
+     21.7,
+     29
+    ],
+    "tipo": "C"
+   },
+   {
+    "id": "3A",
+    "nombre": "3º A",
+    "planta": "P3",
+    "x": [
+     0,
+     7.9
+    ],
+    "tipo": "A"
+   },
+   {
+    "id": "3B",
+    "nombre": "3º B",
+    "planta": "P3",
+    "x": [
+     7.9,
+     21.7
+    ],
+    "tipo": "B"
+   },
+   {
+    "id": "3C",
+    "nombre": "3º C",
+    "planta": "P3",
+    "x": [
+     21.7,
+     29
+    ],
+    "tipo": "C"
+   },
+   {
+    "id": "ATA",
+    "nombre": "Ático A",
+    "planta": "AT",
+    "x": [
+     0,
+     13.8
+    ],
+    "tipo": "ATA"
+   },
+   {
+    "id": "ATB",
+    "nombre": "Ático B",
+    "planta": "AT",
+    "x": [
+     13.8,
+     29
+    ],
+    "tipo": "ATB"
+   }
+  ],
+  "nombres_plantas": {
+   "PB": "Planta baja",
+   "P1": "Planta 1ª",
+   "P2": "Planta 2ª",
+   "P3": "Planta 3ª",
+   "AT": "Ático",
+   "AZ": "Azotea"
+  }
+ },
+ "nombres_estancias": [
+  {
+   "patron": "COCINA-SAL[OÓ]N COMEDOR-DORMITORIO",
+   "nombre": "Cocina-salón-comedor-dormitorio"
+  },
+  {
+   "patron": "COCINA-SAL[OÓ]N COMEDOR",
+   "nombre": "Cocina-salón-comedor"
+  },
+  {
+   "patron": "DISTRI+BUIDOR",
+   "nombre": "Distribuidor"
+  },
+  {
+   "patron": "^DORMITORIO",
+   "nombre": "Dormitorio"
+  },
+  {
+   "patron": "^BA[ÑN]O",
+   "nombre": "Baño"
+  },
+  {
+   "patron": "BALCONADA CUB",
+   "nombre": "Balconada cubierta"
+  },
+  {
+   "patron": "BALCONADA DESC",
+   "nombre": "Balconada"
+  },
+  {
+   "patron": "TERRAZA EXTERIOR CUBIERTA",
+   "nombre": "Terraza cubierta"
+  },
+  {
+   "patron": "TERRAZA EXTERIOR (\\d)",
+   "nombre": "Terraza {1}"
+  },
+  {
+   "patron": "JARDINERA",
+   "nombre": "Jardinera"
+  }
+ ],
+ "conteo": {
+  "dormitorios": "^DORMITORIO",
+  "banos": "^BA[ÑN]O",
+  "lavadero": "AEROT / LAV"
+ },
+ "tipos": [
+  {
+   "id": "B",
+   "nombre": "Vivienda B",
+   "resumen": "2 dormitorios y 2 baños, en el centro de la planta",
+   "muestra": "2B",
+   "viviendas": [
+    "1B",
+    "2B",
+    "3B"
+   ],
+   "detallado": true,
+   "video": {
+    "pie": "Vídeo recorrido",
+    "fuente": "../render/entrega/video/miosotis58_recorrido_B.mp4",
+    "poster": "../render/video/dron_B/00_dron/00075.png"
+   },
+   "texto": "Salón-cocina abierto a la fachada sur con dos balconeras, dormitorio principal con baño propio y un segundo dormitorio con su baño, unidos por un distribuidor con lavadero y aerotermo.",
+   "exterior": "Balconada en 2ª (cubierta) y 3ª; en 1ª, balconeras sin balconada",
+   "imagenes": [
+    {
+     "id": "salon",
+     "pie": "Salón",
+     "fuente": "../render/entrega/Cam_B_salon_post.png"
+    },
+    {
+     "id": "balconeras",
+     "pie": "Salón hacia las balconeras",
+     "fuente": "../render/entrega/Cam_B_balconeras_post.png"
+    },
+    {
+     "id": "cocina",
+     "pie": "Cocina",
+     "fuente": "../render/entrega/Cam_B_cocina_post.png"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio principal",
+     "fuente": "../render/entrega/Cam_B_dormitorio_post.png"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/Cam_B_bano_post.png"
+    }
+   ],
+   "panoramas": [
+    {
+     "id": "salon",
+     "pie": "Salón",
+     "fuente": "../render/entrega/360/B/salon_360_4096.jpg"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/entrega/360/B/dormitorio_360_4096.jpg"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/360/B/bano_360_4096.jpg",
+     "mirar": -22,
+     "bajar": 18
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "nombre": "Vivienda C",
+   "resumen": "1 dormitorio, en el lado este",
+   "muestra": "2C",
+   "viviendas": [
+    "1C",
+    "2C",
+    "3C"
+   ],
+   "detallado": true,
+   "video": {
+    "pie": "Vídeo recorrido",
+    "fuente": "../render/entrega/video/miosotis58_recorrido_C.mp4",
+    "poster": "../render/video/dron_C/00_dron/00075.png"
+   },
+   "texto": "Salón-cocina con isla y balconera a la fachada sur, dormitorio con balconera y armario en nicho, y baño completo.",
+   "exterior": "Balconada en 2ª (cubierta) y 3ª; en 1ª, balconeras sin balconada",
+   "imagenes": [
+    {
+     "id": "salon",
+     "pie": "Salón",
+     "fuente": "../render/entrega/Cam_C_salon_post.png"
+    },
+    {
+     "id": "cocina",
+     "pie": "Cocina con isla",
+     "fuente": "../render/entrega/Cam_C_cocina_post.png"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/entrega/Cam_C_dormitorio_post.png"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/Cam_C_bano_post.png"
+    }
+   ],
+   "panoramas": [
+    {
+     "id": "salon",
+     "pie": "Salón",
+     "fuente": "../render/entrega/360/C/salon_360_4096.jpg"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/entrega/360/C/dormitorio_360_4096.jpg"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/360/C/bano_360_4096.jpg",
+     "mirar": -95,
+     "bajar": 22
+    }
+   ]
+  },
+  {
+   "id": "ATB",
+   "nombre": "Ático B",
+   "resumen": "1 dormitorio con dos terrazas",
+   "muestra": "ATB",
+   "viviendas": [
+    "ATB"
+   ],
+   "detallado": true,
+   "video": {
+    "pie": "Vídeo recorrido",
+    "fuente": "../render/entrega/video/miosotis58_recorrido_ATB.mp4",
+    "poster": "../render/video/dron_ATB/00_dron/00075.png"
+   },
+   "texto": "Ático retranqueado con salón-cocina abierto a la terraza 4 por dos balconeras, dormitorio con salida a la terraza 3 y baño con ventana a la terraza.",
+   "exterior": "Terrazas 3 y 4 al sur",
+   "imagenes": [
+    {
+     "id": "salon",
+     "pie": "Salón",
+     "fuente": "../render/entrega/Cam_ATB_salon_post.png"
+    },
+    {
+     "id": "terraza",
+     "pie": "Terraza",
+     "fuente": "../render/entrega/Cam_ATB_terraza_post.png"
+    },
+    {
+     "id": "cocina",
+     "pie": "Cocina",
+     "fuente": "../render/entrega/Cam_ATB_cocina_post.png"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/entrega/Cam_ATB_dormitorio_post.png"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/Cam_ATB_bano_post.png"
+    }
+   ],
+   "panoramas": [
+    {
+     "id": "salon",
+     "pie": "Salón",
+     "fuente": "../render/entrega/360/ATB/salon_360_4096.jpg"
+    },
+    {
+     "id": "dormitorio",
+     "pie": "Dormitorio",
+     "fuente": "../render/entrega/360/ATB/dormitorio_360_4096.jpg"
+    },
+    {
+     "id": "bano",
+     "pie": "Baño",
+     "fuente": "../render/entrega/360/ATB/bano_360_4096.jpg",
+     "mirar": 13,
+     "bajar": 18
+    },
+    {
+     "id": "terraza",
+     "pie": "Terraza",
+     "fuente": "../render/entrega/360/ATB/terraza_360_4096.jpg"
+    }
+   ]
+  },
+  {
+   "id": "A",
+   "nombre": "Vivienda A",
+   "resumen": "1 dormitorio, en el lado oeste",
+   "muestra": "2A",
+   "viviendas": [
+    "1A",
+    "2A",
+    "3A"
+   ],
+   "detallado": false
+  },
+  {
+   "id": "BA",
+   "nombre": "Bajo A",
+   "resumen": "2 dormitorios y 2 baños en planta baja",
+   "muestra": "BA",
+   "viviendas": [
+    "BA"
+   ],
+   "detallado": false
+  },
+  {
+   "id": "ATA",
+   "nombre": "Ático A",
+   "resumen": "1 dormitorio con dos terrazas",
+   "muestra": "ATA",
+   "viviendas": [
+    "ATA"
+   ],
+   "detallado": false
+  }
+ ],
+ "zonas": [
+  {
+   "id": "AZ",
+   "nombre": "Azotea",
+   "con_articulo": "la azotea",
+   "planta": "AZ",
+   "corte": 3.4,
+   "luces": [
+    {
+     "id": "piscina",
+     "objetos": "^SwimSpa_[0-9]+_agua$",
+     "color": "rgba(80, 215, 235, .55)"
+    }
+   ],
+   "resumen": "Zona común para los vecinos de las doce viviendas",
+   "texto": "Encima del ático, la azotea reúne un swim-spa con banco y ducha, una pérgola de lamas orientables y terrazas con tarima y jardineras con olivos.",
+   "datos": [
+    {
+     "etiqueta": "Terrazas para los vecinos",
+     "valor": "63,40 m²"
+    },
+    {
+     "etiqueta": "Pérgola",
+     "valor": "27,93 m²"
+    },
+    {
+     "etiqueta": "Swim-spa",
+     "valor": "9,37 m²"
+    },
+    {
+     "etiqueta": "Altura",
+     "valor": "16 m sobre la calle"
+    },
+    {
+     "etiqueta": "Uso",
+     "valor": "Común, para las 12 viviendas"
+    }
+   ],
+   "nota": "Superficies de los planos del proyecto. Acabados y mobiliario, según la propuesta del estudio.",
+   "imagenes": [
+    {
+     "id": "aerea",
+     "pie": "La azotea desde el aire",
+     "fuente": "../render/entrega/Cam_AZ_aerea_post.png"
+    },
+    {
+     "id": "general",
+     "pie": "La azotea",
+     "fuente": "../render/entrega/Cam_AZ_general_post.png"
+    },
+    {
+     "id": "swimspa",
+     "pie": "Swim-spa",
+     "fuente": "../render/entrega/Cam_AZ_swimspa_post.png"
+    },
+    {
+     "id": "pergola",
+     "pie": "Pérgola",
+     "fuente": "../render/entrega/Cam_AZ_pergola_post.png"
+    },
+    {
+     "id": "tumbonas",
+     "pie": "Tumbonas",
+     "fuente": "../render/entrega/Cam_AZ_tumbonas_post.png"
+    }
+   ],
+   "panoramas": [
+    {
+     "id": "centro",
+     "pie": "Centro de la azotea",
+     "fuente": "../render/entrega/360/AZ/centro_360_4096.jpg"
+    },
+    {
+     "id": "pergola",
+     "pie": "Bajo la pérgola",
+     "fuente": "../render/entrega/360/AZ/pergola_360_4096.jpg",
+     "mirar": 28,
+     "bajar": 14
+    }
+   ]
+  }
+ ],
+ "calidades": [
+  {
+   "titulo": "Carpintería exterior",
+   "texto": "Aluminio gris; balconeras correderas de dos hojas y fijo, ventanas oscilobatientes con persiana."
+  },
+  {
+   "titulo": "Vidrio",
+   "texto": "Doble acristalamiento 6/15/4+4, transparente; translúcido en baños."
+  },
+  {
+   "titulo": "Climatización y agua caliente",
+   "texto": "Aerotermia: aerotermo en cada vivienda y unidades exteriores en la azotea."
+  },
+  {
+   "titulo": "Techos",
+   "texto": "Falso techo a 2,50 m con focos empotrados."
+  },
+  {
+   "titulo": "Suelos",
+   "texto": "Porcelánico imitación roble claro en lamas, continuo, cocina incluida."
+  },
+  {
+   "titulo": "Cocina",
+   "texto": "Abierta al salón; frentes lisos blanco roto sin tiradores, encimera de cuarzo blanco, columna de electrodomésticos integrada."
+  },
+  {
+   "titulo": "Baños",
+   "texto": "Porcelánico gran formato piedra clara, plato de ducha con mampara fija, mueble suspendido de roble, espejo con luz y grifería negra."
+  },
+  {
+   "titulo": "Puertas interiores",
+   "texto": "Lacadas en blanco, lisas, con manilla negra."
+  },
+  {
+   "titulo": "Fachada",
+   "texto": "Ladrillo cara vista claro, zócalo de piedra, lamas verticales acabado roble y barandillas de vidrio."
+  },
+  {
+   "titulo": "Zonas comunes",
+   "texto": "Portal con conserjería y paquetería, ascensor, trasteros y azotea con swim-spa y pérgola."
+  }
+ ],
+ "calidades_cortas": [
+  "Carpintería exterior",
+  "Vidrio",
+  "Climatización y agua caliente",
+  "Techos",
+  "Suelos",
+  "Cocina",
+  "Baños"
+ ],
+ "comparador": {
+  "filas": [
+   {
+    "clave": "util",
+    "etiqueta": "Superficie útil interior"
+   },
+   {
+    "clave": "exterior",
+    "etiqueta": "Terraza o balconada"
+   },
+   {
+    "clave": "dormitorios",
+    "etiqueta": "Dormitorios"
+   },
+   {
+    "clave": "banos",
+    "etiqueta": "Baños"
+   },
+   {
+    "clave": "planta",
+    "etiqueta": "Plantas"
+   },
+   {
+    "clave": "orientacion",
+    "etiqueta": "Orientación"
+   }
+  ],
+  "orientacion": "Sur"
+ },
+ "portada": {
+  "titular": "Doce casas mirando al sur.",
+  "frase": "Obra nueva en Madrid: planta baja, tres plantas, ático y una azotea para todos los vecinos."
+ },
+ "relato": [
+  {
+   "titulo": "Todas las ventanas dan al sur.",
+   "texto": "Cada vivienda se abre a la fachada principal, la de la calle Miosotis. La luz entra por delante, en todas las casas.",
+   "imagen": {
+    "tipo": "B",
+    "id": "salon"
+   }
+  },
+  {
+   "titulo": "El ático vive fuera.",
+   "texto": "El ático B se retira de la fachada y gana dos terrazas al sur, una junto al salón y otra junto al dormitorio.",
+   "cifra": "30,91 m²",
+   "comparacion": "de terrazas: casi tres cuartas partes de lo que mide la casa por dentro (42,31 m²).",
+   "imagen": {
+    "tipo": "ATB",
+    "id": "terraza"
+   }
+  },
+  {
+   "titulo": "Arriba, la azotea es de todos.",
+   "texto": "Swim-spa, pérgola y terrazas comunes sobre el último piso.",
+   "cifra": "9,37 m²",
+   "comparacion": "de swim-spa: una piscina corta para nadar a contracorriente, con banco y ducha.",
+   "ficha": "AZ",
+   "imagen": {
+    "tipo": "AZ",
+    "id": "aerea",
+    "encuadre": "70% 50%"
+   }
+  }
+ ],
+ "animacion": {
+  "luz": "atardecer-noche",
+  "atardecer": {
+   "elev": 1.5,
+   "sol": 1.1,
+   "sol_color": [
+    1.0,
+    0.42,
+    0.36
+   ],
+   "cielo": 1.0,
+   "cielo_fuerza": 2.8,
+   "exposicion": 0.55,
+   "hasta": 0.62,
+   "bruma": 0.6,
+   "bruma_color": [
+    0.98,
+    0.58,
+    0.5
+   ]
+  },
+  "fachadas_entorno": "pintadas",
+  "pintura_entorno": {
+   "color": [
+    0.62,
+    0.58,
+    0.53
+   ],
+   "mezcla": 0.85
+  }
+ },
+ "contacto": {
+  "linea": "[Contacto de venta pendiente]"
+ },
+ "colores_tipo": {
+  "B": "#7d8461",
+  "C": "#3e4f66",
+  "ATB": "#b5674a",
+  "AZ": "#a8996f",
+  "otros": "#d9d4cb"
+ }
+}
