@@ -250,7 +250,8 @@ button.punto { cursor: pointer; padding: 0; }
 /* visor (para cuando haya imágenes) */
 .visor { position: fixed; inset: 0; z-index: 40; background: rgba(10, 9, 8, .96); display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; color: #fff;
   animation: fundido .3s ease both; touch-action: pan-y; }
-.visor figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.visor figure { margin: 0; display: grid; justify-items: center; gap: 12px; grid-column: 2; grid-row: 1; min-width: 0; }   /* siempre en el centro: en móvil las flechas se ocultan y la figura caía en la columna de 0 px (imagen enana) */
+.visor .anterior { grid-column: 1; grid-row: 1; } .visor .siguiente { grid-column: 3; grid-row: 1; }
 .visor img { max-height: 84vh; max-height: 84svh; width: auto; object-fit: contain; border-radius: var(--radio-peque); user-select: none; -webkit-user-drag: none; }
 .visor figcaption { font-size: var(--pequeno); opacity: .8; }
 .visor .anterior, .visor .siguiente { font-size: 44px; height: 100%; }
