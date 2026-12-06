@@ -7,8 +7,12 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 // alejar: al final del despiece el fotograma se aleja hasta ese tamaño y baja bajo la cabecera (`arriba`, px), para que se
 // vea lo alto del edificio (Jacobo, 2026-12-05: «la parte de la azotea casi no se ve»). destacar(vid): color de un brillo
 // suave y fijo al final (las zonas comunes, al aire libre, salen oscuras en los fotogramas de noche)
+// automatico: en pantallas táctiles la animación no va con el dedo (Jacobo, 2026-12-06: «en el móvil queda peor y poco
+// fluido»): la sección mide una pantalla, el primer gesto hacia abajo la reproduce entera sola en `duracion` segundos
+// (el scroll queda parado mientras tanto) y después la página baja con normalidad. En escritorio, con el ratón, sigue el scroll.
 export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar, rotular, etiquetar, incluir = () => true, activarDesde = 0.86,
-  alejar = 0.86, alejarDesde = 0.8, arriba = 64, destacar = () => null, colorLuz = () => null }) {
+  alejar = 0.86, alejarDesde = 0.8, arriba = 64, destacar = () => null, colorLuz = () => null,
+  automatico = matchMedia("(hover: none) and (pointer: coarse)").matches, duracion = 8 }) {
   const lienzo = seccion.querySelector(".lienzo");
   const resalte = seccion.querySelector(".resalte");
   const intro = seccion.querySelector(".intro");
@@ -76,8 +80,36 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   const fondo = getComputedStyle(document.body).backgroundColor || "rgb(22, 19, 17)";
   const fondoTransparente = fondo.replace(/^rgba?\(([^,]+),([^,]+),([^,)]+).*$/, "rgba($1,$2,$3, 0)");
   const progreso = () => {
+    if (automatico) return auto.p;
     const r = seccion.getBoundingClientRect();
     return clamp(-r.top / (r.height - window.innerHeight));
+  };
+  // reproducción automática (táctil): 0 = esperando el gesto, 1 = reproduciendo, 2 = terminada
+  const auto = { estado: 0, p: 0, t: 0, y0: null };
+  if (automatico) {
+    seccion.style.height = "100vh"; seccion.style.height = "100svh";
+    if (window.scrollY > seccion.offsetTop + 10) { auto.estado = 2; auto.p = 1; }    // se entra ya más abajo (recarga, enlace)
+    const parar = (e) => { if (auto.estado === 1) e.preventDefault(); };
+    const empezar = () => { if (auto.estado === 0) { auto.estado = 1; auto.t = performance.now(); window.scrollTo(0, seccion.offsetTop); } };
+    window.addEventListener("touchstart", (e) => { auto.y0 = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (auto.estado === 0 && auto.y0 !== null && auto.y0 - e.touches[0].clientY > 8 && window.scrollY <= seccion.offsetTop + 10) {
+        e.preventDefault(); empezar();
+      }
+      parar(e);
+    }, { passive: false });
+    window.addEventListener("wheel", (e) => { if (auto.estado === 0 && e.deltaY > 0 && window.scrollY <= seccion.offsetTop + 10) { e.preventDefault(); empezar(); } parar(e); }, { passive: false });
+    window.addEventListener("scroll", () => {            // por si el navegador ya movió la página antes del gesto
+      if (auto.estado === 0 && window.scrollY > seccion.offsetTop + 10 && window.scrollY < seccion.offsetTop + window.innerHeight) empezar();
+      if (auto.estado === 1) window.scrollTo(0, seccion.offsetTop);
+    });
+  }
+  const avanzarAuto = (ahora) => {
+    if (auto.estado !== 1) return;
+    const dt = Math.min(0.1, (ahora - auto.t) / 1000); auto.t = ahora;
+    const p = Math.min(1, auto.p + dt / duracion), n = Math.round(1 + p * (N - 1));
+    if (imgs[n] && imgs[n].cargada) auto.p = p; else cargar(n);       // espera al fotograma: lento, pero sin saltos
+    if (auto.p >= 1) auto.estado = 2;
   };
 
   const pintar = () => {
@@ -219,7 +251,8 @@ export async function iniciarSecuencia({ seccion, info, base, colorDe, alPulsar,
   resalte.addEventListener("pointerleave", () => { encima = null; rotulo.hidden = true; pintarResalte(); });
   resalte.addEventListener("click", (ev) => { const v = viviendaEn(ev); if (v) alPulsar(v); });
 
-  const bucle = () => {
+  const bucle = (ahora) => {
+    if (automatico) avanzarAuto(ahora || performance.now());
     const p = progreso();
     objetivo = 1 + p * (N - 1);
     actual += (objetivo - actual) * 0.18;               // suave: el fotograma alcanza al scroll sin saltos

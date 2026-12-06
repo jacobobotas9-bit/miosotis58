@@ -1,6 +1,6 @@
 // Web de edificio: lee datos.json + generado/*.json y monta la página. Nada propio de una obra en este archivo.
-import { iniciarSecuencia } from "./secuencia.js?v=202612051912";
-import { crearVisor360 } from "./panorama.js?v=202612051912";
+import { iniciarSecuencia } from "./secuencia.js?v=202612061637";
+import { crearVisor360 } from "./panorama.js?v=202612061637";
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...hijos) => {
